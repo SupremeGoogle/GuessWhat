@@ -27,8 +27,7 @@ export const LevelLockedModal: React.FC<LevelLockedModalProps> = ({
 }) => {
   const have = Math.min(continueLevel.stars ?? 0, 3);
   const left = Math.max(requiredStars - have, 0);
-  const pct = Math.min(have / requiredStars, 1) * 100;
-  return (
+    return (
     <AnimatePresence>
       {level && (
         <motion.div
@@ -73,24 +72,25 @@ export const LevelLockedModal: React.FC<LevelLockedModalProps> = ({
               <div className="lock-req-body">
                 Пройди уровень {continueLevel.id} «<strong>{continueLevel.title}</strong>» минимум на {requiredStars} ⭐ — и этот откроется.
               </div>
-              <div className="lock-stars" aria-hidden="true">
-                {[0, 1, 2].map(i => (
+              <div
+                className="lock-stars"
+                role="progressbar"
+                aria-label="Звёзды для открытия"
+                aria-valuemin={0}
+                aria-valuemax={requiredStars}
+                aria-valuenow={Math.min(have, requiredStars)}
+              >
+                {Array.from({ length: requiredStars }, (_, i) => (
                   <span
                     key={i}
-                    className={`lock-star-slot${i < requiredStars ? ' is-needed' : ''}${i < have ? ' is-earned' : ''}`}
+                    className={`lock-star-slot is-needed${i < have ? ' is-earned' : ''}`}
                     style={{ '--i': i } as React.CSSProperties}
                   >
-                    <Star size={22} className={i < have ? 'lock-star is-earned' : i < requiredStars ? 'lock-star is-needed' : 'lock-star'} />
+                    <Star size={24} className={i < have ? 'lock-star is-earned' : 'lock-star is-needed'} />
                   </span>
                 ))}
-                <span className="lock-stars-note">нужно {requiredStars} из 3</span>
-              </div>
-              <div className="lock-progress" role="progressbar" aria-valuemin={0} aria-valuemax={requiredStars} aria-valuenow={Math.min(have, requiredStars)}>
-                <div className="lock-progress-track">
-                  <div className="lock-progress-fill" style={{ width: `${pct}%` }} />
-                </div>
-                <span className="lock-progress-label">
-                  {left > 0 ? `У тебя ${have} ⭐ · ещё ${left}` : 'Условие выполнено ✓'}
+                <span className="lock-stars-note">
+                  {left > 0 ? `${Math.min(have, requiredStars)} из ${requiredStars} · ещё ${left} ⭐` : 'Условие выполнено ✓'}
                 </span>
               </div>
             </div>
