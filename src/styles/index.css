@@ -36,6 +36,7 @@
     --shadow-cta-press: 0 4px 12px rgba(194, 0, 255, 0.4), inset 0 2px 6px rgba(0, 0, 0, 0.25);
     --glow-bar: 0 0 10px rgba(0, 242, 254, 0.7);
     --focus-ring: 0 0 0 3px #0b071e, 0 0 0 5px var(--accent-cyan);
+    --focus-ring-soft: 0 0 0 2px #0b071e, 0 0 0 4px var(--accent-cyan);
     --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
     --shadow-float-card: 0 14px 30px rgba(0, 0, 0, 0.45), 0 0 22px rgba(79, 172, 254, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.28);
     --gradient-title-sweep: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.85) 50%, transparent 65%);
@@ -748,7 +749,10 @@
   .neon-btn--ghost::before { display: none; }
   .neon-btn--ghost:active { background: rgba(255, 255, 255, 0.1); box-shadow: var(--shadow-ghost-press); }
   @media (hover: hover) { .neon-btn--ghost:hover { color: var(--text-main); background: rgba(255, 255, 255, 0.07); } }
-  .neon-btn:focus-visible { outline: none; box-shadow: var(--focus-ring), var(--edge-cta), var(--shadow-cta); }
+  .neon-btn:focus-visible { outline: none; }
+  .neon-btn--primary:focus-visible { box-shadow: var(--focus-ring), var(--edge-cta), var(--shadow-cta); }
+  .neon-btn--secondary:focus-visible { box-shadow: var(--focus-ring), var(--edge-secondary), var(--shadow-glass); }
+  .neon-btn--ghost:focus-visible { box-shadow: var(--focus-ring-soft); color: var(--text-main); }
   .neon-btn:disabled { opacity: 0.45; filter: saturate(0.5); cursor: not-allowed; box-shadow: none; transform: none; }
   .neon-btn:disabled::after { display: none; }
   @media (hover: hover) { .neon-btn:not(:disabled):hover::after { transform: translateX(120%); transition: transform 0.7s ease; } }
@@ -759,7 +763,7 @@
   .glass-card > :where(:not([class*="orb"])) { position: relative; }
   @media (hover: hover) { .glass-card:hover { box-shadow: var(--shadow-glass-lift); } }
   .glass-card:active { box-shadow: var(--shadow-glass-press); }
-  .glass-card:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+  .glass-card:focus-visible { outline: none; box-shadow: var(--focus-ring), var(--shadow-glass); }
   .glass-card.is-active { border-color: var(--accent-cyan); box-shadow: var(--shadow-glass), var(--glow-cyan); animation: cardActive 2.4s ease-in-out infinite; }
 
   /* Shared UI: RoundProgress */
