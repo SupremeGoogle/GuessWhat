@@ -42,7 +42,6 @@
     --focus-ring-soft: 0 0 0 2px #0b071e, 0 0 0 4px var(--accent-cyan);
     --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
     --shadow-float-card: 0 14px 30px rgba(0, 0, 0, 0.45), 0 0 22px rgba(79, 172, 254, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.28);
-    --gradient-title-sweep: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.85) 50%, transparent 65%);
     --orb-purple: radial-gradient(circle at 30% 30%, rgba(138, 43, 226, 0.55), transparent 70%);
     --orb-cyan: radial-gradient(circle at 70% 30%, rgba(0, 242, 254, 0.4), transparent 70%);
     --orb-pink: radial-gradient(circle at 50% 50%, rgba(255, 8, 68, 0.3), transparent 70%);
@@ -209,8 +208,8 @@
   /* Splash: logo medallion with neon gradient ring */
   .splash-logo {
     position: relative;
-    width: 150px;
-    height: 150px;
+    width: 168px;
+    height: 168px;
     display: grid;
     place-items: center;
     border-radius: var(--radius-xl);
@@ -246,7 +245,7 @@
   .splash-ring-track { fill: none; stroke: var(--ring-track); stroke-width: 2.5; }
   .splash-ring-fill { fill: none; stroke: var(--accent-cyan); stroke-width: 2.5; stroke-linecap: round; filter: drop-shadow(0 0 5px var(--accent-cyan)); transition: stroke-dashoffset 0.1s linear, stroke var(--dur-slow) ease, filter var(--dur-slow) ease; }
   .splash-ring-fill.is-done { stroke: var(--accent-green); filter: drop-shadow(0 0 9px var(--accent-green)); }
-  .splash-letter { display: inline-block; background: var(--gradient-title); background-size: 900% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .splash-letter { display: inline-block; background: var(--gradient-title); background-size: 900% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: letterGlint 4.5s ease-in-out infinite; }
   .splash-stage {
     position: relative;
     isolation: isolate;
@@ -292,7 +291,7 @@
     animation: fillShimmer 1.4s ease-in-out infinite;
   }
   @media (prefers-reduced-motion: reduce) {
-    .splash-logo, .splash-logo::before, .splash-orb, .splash-spark, .splash-fill::after, .splash-float, .splash-title-wrap::after { animation: none; }
+    .splash-logo, .splash-logo::before, .splash-orb, .splash-spark, .splash-fill::after, .splash-float, .splash-letter { animation: none; }
     .splash-ring-fill { transition: none; }
   }
   .splash-title {
@@ -332,19 +331,9 @@
     z-index: -1;
     animation: cardBob 6s ease-in-out infinite;
   }
-  .splash-float--l { top: 17%; left: 5%; --tilt: -14deg; }
-  .splash-float--r { top: 21%; right: 5%; --tilt: 12deg; animation-delay: -3s; }
-  .splash-title-wrap { position: relative; display: inline-block; overflow: hidden; padding: 0 4px; }
-  .splash-title-wrap::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: var(--gradient-title-sweep);
-    opacity: 0.55;
-    transform: translateX(-120%);
-    animation: titleSweep 4.5s ease-in-out 1.2s infinite;
-    pointer-events: none;
-  }
+  .splash-float--l { top: 9%; left: 4%; --tilt: -14deg; }
+  .splash-float--r { top: 12%; right: 4%; --tilt: 12deg; animation-delay: -3s; }
+  .splash-title-wrap { position: relative; display: inline-block; padding: 0 4px; }
   .splash-tags { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
   .splash-tag {
     display: inline-flex; align-items: center; gap: 6px;
@@ -371,7 +360,10 @@
 }
 
 @keyframes cardBob { 0%, 100% { transform: translateY(0) rotate(var(--tilt, 0deg)); } 50% { transform: translateY(-12px) rotate(calc(var(--tilt, 0deg) * 0.5)); } }
-@keyframes titleSweep { 0%, 55% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+@keyframes letterGlint {
+  0%, 70%, 100% { filter: brightness(1); }
+  80% { filter: brightness(1.7) drop-shadow(0 0 8px var(--accent-cyan)); }
+}
 @keyframes ringHue { to { filter: hue-rotate(360deg); } }
 @keyframes orbFloat { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(18px, -24px) scale(1.12); } }
 @keyframes sparkTwinkle { 0%, 100% { opacity: 0.15; transform: scale(0.6); } 50% { opacity: 1; transform: scale(1.3); } }

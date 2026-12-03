@@ -62,7 +62,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onFinish }) => {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0, scale: 1.1, filter: 'blur(10px)' }}
       transition={{ duration: 0.5 }}
-      className="splash-stage flex flex-col items-center justify-center h-full text-center gap-7 px-6 py-10 cursor-pointer"
+      className="splash-stage flex flex-col items-center justify-center h-full text-center gap-8 px-6 pt-14 pb-8 cursor-pointer"
       onClick={handleTap}
     >
       <div className="splash-orb splash-orb--purple" aria-hidden="true" />
@@ -122,14 +122,14 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onFinish }) => {
       </motion.div>
 
       <motion.div {...rise(0.15)}>
-        <div className="splash-title-wrap mb-2">
-        <h1 className="splash-title text-5xl font-black tracking-tight" aria-label="GuessWhat">
+        <div className="splash-title-wrap mb-3">
+        <h1 className="splash-title text-[3.5rem] leading-none font-black tracking-tight" aria-label="GuessWhat">
           {TITLE.map((ch, i) => (
             <motion.span
               key={i}
               aria-hidden="true"
               className="splash-letter"
-              style={{ backgroundPosition: `${(i / (TITLE.length - 1)) * 100}% 0` }}
+              style={{ backgroundPosition: `${(i / (TITLE.length - 1)) * 100}% 0`, animationDelay: `${1.4 + i * 0.12}s` }}
               initial={reduce ? false : { opacity: 0, y: 18, scale: 0.8 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ type: 'spring', stiffness: 220, damping: 16, delay: 0.2 + i * 0.045 }}
