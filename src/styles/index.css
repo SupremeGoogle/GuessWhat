@@ -127,6 +127,11 @@
     --star-marker-off: rgba(255, 255, 255, 0.55);
     --gradient-value-ok: linear-gradient(135deg, rgba(0, 230, 118, 0.3), rgba(11, 7, 30, 0.7));
     --gradient-value-bad: linear-gradient(135deg, rgba(255, 8, 68, 0.3), rgba(11, 7, 30, 0.7));
+    --gradient-menu-card: linear-gradient(160deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04) 60%);
+    --shadow-menu-card: 0 14px 30px rgba(0, 0, 0, 0.4), var(--glass-rim);
+    --gradient-logo-gloss: linear-gradient(155deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0) 45%);
+    --gradient-track-idle: linear-gradient(180deg, rgba(0, 0, 0, 0.35), rgba(255, 255, 255, 0.08));
+    --shadow-track-inset: inset 0 1px 3px rgba(0, 0, 0, 0.5);
     --font-heading: 'Rubik', sans-serif;
     --font-body: 'Outfit', sans-serif;
   }
@@ -398,7 +403,13 @@
   .menu-cta {
     min-height: 64px; padding: 0 24px; border-radius: var(--radius-pill);
     font-size: 1.125rem; font-weight: 800; letter-spacing: 0.02em;
-    background: var(--gradient-cta); border: 1px solid rgba(255, 255, 255, 0.3); box-shadow: var(--shadow-cta);
+    background: var(--gradient-cta); border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: var(--edge-cta), var(--shadow-cta); text-shadow: var(--text-shadow-btn);
+    transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out), filter var(--dur-base) ease;
+  }
+  .menu-cta::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: var(--gradient-btn-gloss);
   }
   .menu-cta::after {
     content: ""; position: absolute; inset: 0; width: 40%;
@@ -408,9 +419,11 @@
   .menu-secondary {
     min-height: var(--touch-min); padding: 0 20px; border-radius: var(--radius-pill);
     font-size: 1rem; font-weight: 700;
-    background: var(--glass-bg); border: 1px solid var(--glass-border); box-shadow: var(--shadow-glass);
+    background: var(--gradient-secondary); border: 1px solid var(--glass-border);
+    box-shadow: var(--edge-secondary), var(--shadow-glass);
   }
-  .menu-cta:active, .menu-secondary:active { transform: scale(0.96); }
+  .menu-cta:active { transform: translateY(3px); box-shadow: var(--edge-cta-press), var(--shadow-cta-press); }
+  .menu-secondary:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35), var(--shadow-glass); }
   .menu-cta:hover, .menu-secondary:hover { filter: brightness(1.12); }
   .menu-cta:focus-visible, .menu-secondary:focus-visible, .menu-icon-btn:focus-visible {
     outline: 3px solid var(--accent-cyan); outline-offset: 3px;
