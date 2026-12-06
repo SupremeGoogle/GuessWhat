@@ -63,13 +63,13 @@ export const LevelSelect: React.FC<LevelSelectProps> = ({
       <div className="splash-orb splash-orb--cyan" aria-hidden="true" />
       <div className="splash-orb splash-orb--pink" aria-hidden="true" />
       <div className="flex flex-col h-full p-5 overflow-y-auto">
-      <div className="menu-bar mb-4 shrink-0">
+      <div className="level-bar-sticky shrink-0"><div className="menu-bar">
         <button className="menu-icon-btn" onClick={onBack} title="Назад" aria-label="Назад в меню">
           <ArrowLeft size={22} />
         </button>
         <h2 className="level-heading">Выбор уровня</h2>
         <span className="menu-icon-btn" style={{ visibility: 'hidden' }} aria-hidden="true" />
-      </div>
+      </div></div>
 
       <div className="menu-progress shrink-0 mb-5" style={{ marginTop: 0 }}>
         <div className="level-hero">
@@ -124,6 +124,7 @@ export const LevelSelect: React.FC<LevelSelectProps> = ({
               <motion.div variants={item} className="level-group col-span-3" role="presentation">
                 <span className="level-group-name">Уровни {group[0].id}–{group[group.length - 1].id}</span>
                 <span className="level-group-line" aria-hidden="true" />
+                <span className="level-group-bar" aria-hidden="true"><span style={{ width: `${Math.round((groupStars / (group.length * 3)) * 100)}%` }} /></span>
                 <span className="level-group-stars"><Star size={12} fill="var(--accent-gold)" color="var(--accent-gold)" aria-hidden="true" />{groupStars}/{group.length * 3}</span>
               </motion.div>
             )}

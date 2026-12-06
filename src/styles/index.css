@@ -552,6 +552,9 @@
   .level-group:first-child { margin-top: 0; }
   .level-group-name { font-family: var(--font-heading); font-weight: 800; font-size: 0.8125rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-soft); }
   .level-group-line { flex: 1; height: 1px; background: linear-gradient(90deg, var(--glass-border), transparent); }
+  .level-group-bar { width: 44px; height: 5px; border-radius: var(--radius-pill); background: var(--gradient-track-idle); box-shadow: var(--shadow-track-inset); overflow: hidden; }
+  .level-group-bar > span { display: block; height: 100%; border-radius: inherit; background: var(--gradient-bar); box-shadow: var(--glow-bar); transition: width 0.6s var(--ease-out); }
+  .level-bar-sticky { position: sticky; top: -20px; z-index: 20; margin: -20px -20px 12px; padding: 20px 20px 8px; background: var(--gradient-bar-sticky); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
   .level-group-stars { display: inline-flex; align-items: center; gap: 4px; font-size: 0.75rem; font-weight: 700; color: var(--text-soft); font-variant-numeric: tabular-nums; }
   .level-hero { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
   .level-hero-score { display: flex; align-items: baseline; gap: 6px; }
