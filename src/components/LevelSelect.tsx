@@ -127,7 +127,7 @@ export const LevelSelect: React.FC<LevelSelectProps> = ({
                 <span className="level-group-stars"><Star size={12} fill="var(--accent-gold)" color="var(--accent-gold)" aria-hidden="true" />{groupStars}/{group.length * 3}</span>
               </motion.div>
             )}
-            <motion.div variants={item}>
+            <motion.div variants={item} className="h-full">
               <div
                 onClick={() => handleCardClick(lvl)}
                 onKeyDown={(e: React.KeyboardEvent) => {

@@ -128,6 +128,11 @@
     --gradient-value-ok: linear-gradient(135deg, rgba(0, 230, 118, 0.3), rgba(11, 7, 30, 0.7));
     --gradient-value-bad: linear-gradient(135deg, rgba(255, 8, 68, 0.3), rgba(11, 7, 30, 0.7));
     --gradient-menu-card: linear-gradient(160deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04) 60%);
+    --edge-tile: 0 4px 0 rgba(20, 8, 50, 0.7);
+    --edge-tile-press: 0 1px 0 rgba(20, 8, 50, 0.7);
+    --gradient-tile-next: linear-gradient(160deg, rgba(0, 242, 254, 0.28), rgba(138, 43, 226, 0.2) 70%);
+    --gradient-num-chip: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.06));
+    --gradient-bar-sticky: linear-gradient(180deg, rgba(15, 8, 40, 0.92), rgba(15, 8, 40, 0.6) 75%, transparent);
     --shadow-menu-card: 0 14px 30px rgba(0, 0, 0, 0.4), var(--glass-rim);
     --gradient-logo-gloss: linear-gradient(155deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0) 45%);
     --gradient-track-idle: linear-gradient(180deg, rgba(0, 0, 0, 0.35), rgba(255, 255, 255, 0.08));
@@ -481,22 +486,25 @@
     position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
     min-height: 132px; padding: 22px 8px 12px; border-radius: var(--radius-lg); cursor: pointer;
     background: linear-gradient(160deg, rgba(255,255,255,0.14), rgba(255,255,255,0.04));
-    border: 1px solid var(--glass-border); box-shadow: var(--shadow-glass);
+    border: 1px solid var(--glass-border); box-shadow: var(--edge-tile), var(--shadow-glass);
     backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
     transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    height: 100%;
   }
   .level-tile.is-open { border-color: rgba(0, 242, 254, 0.45); }
   .level-tile.is-open:hover { transform: translateY(-3px); box-shadow: var(--shadow-glass), var(--glow-cyan); }
-  .level-tile:active { transform: scale(0.95); }
-  .level-tile.is-locked { background: rgba(255,255,255,0.04); border-style: dashed; filter: saturate(0.4); }
+  .level-tile:active { transform: translateY(3px); box-shadow: var(--edge-tile-press), var(--shadow-glass); }
+  .level-tile.is-locked { background: rgba(255,255,255,0.04); border-style: dashed; filter: saturate(0.4); box-shadow: none; }
   .level-tile.is-next {
-    border-color: var(--accent-cyan); box-shadow: var(--shadow-glass), var(--glow-cyan);
+    border-color: var(--accent-cyan); box-shadow: var(--edge-tile), var(--shadow-glass), var(--glow-cyan);
+    background: var(--gradient-tile-next);
     animation: nextPulse 2.4s ease-in-out infinite;
   }
   .level-tile:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 3px; }
   .level-num {
-    position: absolute; top: 6px; left: 8px; font-family: var(--font-heading); font-weight: 800;
-    font-size: 0.8125rem; color: var(--text-soft); font-variant-numeric: tabular-nums;
+    position: absolute; top: 6px; left: 6px; min-width: 22px; padding: 1px 7px; border-radius: var(--radius-pill);
+    background: var(--gradient-num-chip); text-align: center; font-family: var(--font-heading); font-weight: 800;
+    font-size: 0.75rem; color: var(--text-main); font-variant-numeric: tabular-nums;
   }
   .level-flag {
     position: absolute; top: -9px; right: 6px; padding: 2px 9px; border-radius: var(--radius-pill);
@@ -525,7 +533,7 @@
   .level-tile.is-perfect {
     border-color: rgba(255, 215, 0, 0.6);
     background: var(--gradient-tile-perfect);
-    box-shadow: var(--shadow-glass), var(--shadow-chip-gold);
+    box-shadow: var(--edge-tile), var(--shadow-glass), var(--shadow-chip-gold);
   }
   .level-tile::before {
     content: ""; position: absolute; inset: 0 0 55% 0; border-radius: var(--radius-lg) var(--radius-lg) 40% 40%;
