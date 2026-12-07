@@ -3,6 +3,7 @@
 
 @layer base {
   :root {
+    --surface-chip: rgba(10, 6, 30, 0.45);
     --bg-gradient: linear-gradient(135deg, #0b071e 0%, #170d38 50%, #0d1b3e 100%);
     --accent-purple: #8a2be2;
     --accent-cyan: #00f2fe;
@@ -479,7 +480,7 @@
   /* LevelSelect */
   .level-tile {
     position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
-    min-height: 132px; padding: 22px 8px 12px; border-radius: var(--radius-lg); cursor: pointer;
+    height: 100%; min-height: 148px; padding: 26px 8px 12px; border-radius: var(--radius-lg); cursor: pointer;
     background: linear-gradient(160deg, rgba(255,255,255,0.14), rgba(255,255,255,0.04));
     border: 1px solid var(--glass-border); box-shadow: var(--shadow-glass);
     backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
@@ -495,9 +496,15 @@
   }
   .level-tile:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 3px; }
   .level-num {
-    position: absolute; top: 6px; left: 8px; font-family: var(--font-heading); font-weight: 800;
-    font-size: 0.8125rem; color: var(--text-soft); font-variant-numeric: tabular-nums;
+    position: absolute; top: 7px; left: 7px; z-index: 1; min-width: 24px; height: 22px; padding: 0 7px;
+    display: grid; place-items: center; border-radius: var(--radius-pill);
+    background: var(--surface-chip); border: 1px solid var(--glass-border);
+    font-family: var(--font-heading); font-weight: 800; font-size: 0.75rem; color: var(--text-main);
+    font-variant-numeric: tabular-nums;
   }
+  .level-tile.is-perfect .level-num { background: var(--gradient-chip-gold); border-color: rgba(255, 215, 0, 0.5); color: var(--accent-gold); }
+  .level-tile.is-next .level-num { background: var(--gradient-cta); border-color: transparent; }
+  .level-tile.is-locked .level-num { background: transparent; color: var(--text-muted); }
   .level-flag {
     position: absolute; top: -9px; right: 6px; padding: 2px 9px; border-radius: var(--radius-pill);
     background: var(--gradient-cta); color: #fff; font-size: 0.6875rem; font-weight: 800;
@@ -505,13 +512,13 @@
   }
   .level-icon { font-size: 2rem; line-height: 1.2; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4)); }
   .level-lock { color: rgba(255,255,255,0.55); margin: 4px 0; }
+  .level-cell { height: 100%; }
   .level-title {
-    margin-top: 4px; width: 100%; text-align: center; font-size: 0.75rem; font-weight: 700;
-    color: var(--text-soft); line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical; overflow: hidden;
+    margin-top: 6px; min-height: 2.4em; display: flex; align-items: center; justify-content: center; width: 100%; text-align: center; font-size: 0.75rem; font-weight: 700;
+    color: var(--text-soft); line-height: 1.2; overflow: hidden;
   }
   .level-heading {
-    font-family: var(--font-heading); font-weight: 800; font-size: 1.25rem;
+    flex: 1; text-align: center; font-family: var(--font-heading); font-weight: 800; font-size: 1.5rem; letter-spacing: 0.01em;
     background: var(--gradient-title); -webkit-background-clip: text; background-clip: text; color: transparent;
   }
   .level-medal {

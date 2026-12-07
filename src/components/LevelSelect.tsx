@@ -127,7 +127,7 @@ export const LevelSelect: React.FC<LevelSelectProps> = ({
                 <span className="level-group-stars"><Star size={12} fill="var(--accent-gold)" color="var(--accent-gold)" aria-hidden="true" />{groupStars}/{group.length * 3}</span>
               </motion.div>
             )}
-            <motion.div variants={item}>
+            <motion.div variants={item} className="level-cell">
               <div
                 onClick={() => handleCardClick(lvl)}
                 onKeyDown={(e: React.KeyboardEvent) => {
@@ -141,7 +141,7 @@ export const LevelSelect: React.FC<LevelSelectProps> = ({
                 aria-label={lvl.isUnlocked ? `Уровень ${lvl.id}, ${lvl.title}, открыт, звёзд ${lvl.stars} из 3` : `Уровень ${lvl.id}, ${lvl.title}, заблокирован`}
                 className={`level-tile ${lvl.isUnlocked ? 'is-open' : 'is-locked'} ${isNext ? 'is-next' : ''} ${lvl.isUnlocked && lvl.stars >= 3 ? 'is-perfect' : ''}`}
               >
-                <span className="level-num">{lvl.id}</span>
+                <span className="level-num" aria-hidden="true">{lvl.id}</span>
                 {isNext && <span className="level-flag">Играть</span>}
                 {lvl.isUnlocked ? (
                   <span className="level-medal"><span className="level-icon">{lvl.icon}</span></span>
@@ -153,7 +153,7 @@ export const LevelSelect: React.FC<LevelSelectProps> = ({
                   {[1, 2, 3].map(s => (
                     <Star
                       key={s}
-                      size={15}
+                      size={17}
                       className={lvl.isUnlocked && s <= lvl.stars ? 'level-star-on' : ''}
                       style={{ '--i': s } as React.CSSProperties}
                       fill={lvl.isUnlocked && s <= lvl.stars ? 'var(--accent-gold)' : 'var(--star-empty-fill)'}
