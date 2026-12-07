@@ -3,6 +3,7 @@
 
 @layer base {
   :root {
+    --gradient-tile-locked: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.06));
     --surface-chip: rgba(10, 6, 30, 0.45);
     --bg-gradient: linear-gradient(135deg, #0b071e 0%, #170d38 50%, #0d1b3e 100%);
     --accent-purple: #8a2be2;
@@ -489,7 +490,9 @@
   .level-tile.is-open { border-color: rgba(0, 242, 254, 0.45); }
   .level-tile.is-open:hover { transform: translateY(-3px); box-shadow: var(--shadow-glass), var(--glow-cyan); }
   .level-tile:active { transform: scale(0.95); }
-  .level-tile.is-locked { background: rgba(255,255,255,0.04); border-style: dashed; filter: saturate(0.4); }
+  @media (prefers-reduced-motion: reduce) { .level-tile.is-locked:active, .level-tile.is-next { animation: none; } }
+  .level-tile.is-locked { background: var(--gradient-tile-locked); border-style: dashed; filter: saturate(0.4); box-shadow: var(--shadow-track-inset); }
+  .level-tile.is-locked:active { transform: translateX(0); animation: lockedNudge 0.3s ease-out; }
   .level-tile.is-next {
     border-color: var(--accent-cyan); box-shadow: var(--shadow-glass), var(--glow-cyan);
     animation: nextPulse 2.4s ease-in-out infinite;
@@ -813,6 +816,7 @@
 @keyframes lockWiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-14deg); } 55% { transform: rotate(11deg); } 80% { transform: rotate(-5deg); } }
 @keyframes lockSlotIn { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: scale(1); } }
 
+@keyframes lockedNudge { 0%, 100% { transform: translateX(0); } 30% { transform: translateX(-3px); } 65% { transform: translateX(3px); } }
 @keyframes nextPulse {
   0%, 100% { box-shadow: var(--shadow-glass), 0 0 10px rgba(0, 242, 254, 0.35); }
   50% { box-shadow: var(--shadow-glass), 0 0 26px rgba(0, 242, 254, 0.75); }

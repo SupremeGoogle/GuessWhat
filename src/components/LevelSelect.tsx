@@ -90,7 +90,7 @@ export const LevelSelect: React.FC<LevelSelectProps> = ({
           <motion.div
             className="splash-fill"
             initial={{ width: 0 }}
-            animate={{ width: `${starPercent}%` }}
+            animate={{ width: `${Math.max(starPercent, 3)}%` }}
             transition={{ duration: 0.7, ease: "easeOut" }}
           />
         </div>
