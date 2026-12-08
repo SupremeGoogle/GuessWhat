@@ -610,24 +610,18 @@ function renderItemCard(
           <img
             src={resolveAssetUrl(item.imageUri)}
             alt={item.nameRu}
-            className="w-full h-full object-contain p-2 transition-transform duration-500 group-hover:scale-110"
+            className="game-card-img"
             onError={() => onError(item.id)}
           />
         ) : (
-          <div 
-            className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#8a2be2]/40 to-[#00f2fe]/40 drop-shadow-lg"
-            style={{ fontSize: '72px' }}
-          >
-            {item.emoji}
-          </div>
+          <div className="game-card-emoji">{item.emoji}</div>
         )}
+        <div className="game-card-name">
+          {item.emoji} {item.nameRu}
+        </div>
       </div>
 
-      <div className="game-card-name">
-        {item.emoji} {item.nameRu}
-      </div>
-
-      <div className="h-12 flex items-center justify-center w-full">
+      <div className="game-card-foot">
         {isRevealed ? (
           <motion.div 
             initial={{ scale: 0.3, opacity: 0 }}
@@ -639,6 +633,7 @@ function renderItemCard(
           </motion.div>
         ) : (
           <div className="game-card-hint">
+            <span className="game-card-hint-dot" aria-hidden="true" />
             Нажми, чтобы выбрать
           </div>
         )}
