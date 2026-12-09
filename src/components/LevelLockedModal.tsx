@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Lock, Sparkles, Star, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { LevelInfo } from '../types';
@@ -27,7 +27,16 @@ export const LevelLockedModal: React.FC<LevelLockedModalProps> = ({
 }) => {
   const have = Math.min(continueLevel.stars ?? 0, 3);
   const left = Math.max(requiredStars - have, 0);
-    return (
+
+  // Esc закрывает модалку (клавиатура / внешняя клавиатура на планшете).
+  useEffect(() => {
+    if (!level) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [level, onClose]);
+
+  return (
     <AnimatePresence>
       {level && (
         <motion.div
@@ -83,13 +92,13 @@ export const LevelLockedModal: React.FC<LevelLockedModalProps> = ({
                 {Array.from({ length: requiredStars }, (_, i) => (
                   <span
                     key={i}
-                    className={`lock-star-slot is-needed${i < have ? ' is-earned' : ''}`}
+                    className={`lock-star-slot ${i < have ? 'is-earned' : 'is-empty'}`}
                     style={{ '--i': i } as React.CSSProperties}
                   >
-                    <Star size={24} className={i < have ? 'lock-star is-earned' : 'lock-star is-needed'} />
+                    <Star size={24} className={i < have ? 'lock-star is-earned' : 'lock-star is-empty'} />
                   </span>
                 ))}
-                <span className="lock-stars-note">
+                <span className={`lock-stars-note${left === 0 ? ' is-done' : ''}`}>
                   {left > 0 ? `${Math.min(have, requiredStars)} из ${requiredStars} · ещё ${left} ⭐` : 'Условие выполнено ✓'}
                 </span>
               </div>
