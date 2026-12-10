@@ -141,6 +141,12 @@
     --gradient-logo-gloss: linear-gradient(155deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0) 45%);
     --gradient-track-idle: linear-gradient(180deg, rgba(0, 0, 0, 0.35), rgba(255, 255, 255, 0.08));
     --shadow-track-inset: inset 0 1px 3px rgba(0, 0, 0, 0.5);
+    --gradient-seg-gloss: linear-gradient(180deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0) 60%);
+    --shadow-seg-track: inset 0 1px 3px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.06);
+    --surface-seg-rail: rgba(8, 4, 24, 0.4);
+    --glow-seg-head: 0 0 12px 2px rgba(0, 242, 254, 0.85);
+    --color-seg-head: #ffffff;
+    --color-seg-finish: var(--accent-gold);
     --font-heading: 'Rubik', sans-serif;
     --font-body: 'Outfit', sans-serif;
   }
@@ -804,12 +810,15 @@
   .glass-card.is-active { border-color: var(--accent-cyan); box-shadow: var(--shadow-glass), var(--glow-cyan); animation: cardActive 2.4s ease-in-out infinite; }
 
   /* Shared UI: RoundProgress */
-  .round-progress { display: flex; align-items: center; gap: 6px; width: 100%; }
-  .round-seg { position: relative; flex: 1; height: 6px; border-radius: var(--radius-pill); background: var(--seg-idle); box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35); overflow: hidden; transition: height var(--dur-base) var(--ease-spring); }
+  .round-progress { display: flex; align-items: center; gap: 5px; width: 100%; padding: 5px 6px; border-radius: var(--radius-pill); background: var(--surface-seg-rail); box-shadow: var(--shadow-seg-track); }
+  .round-seg { position: relative; flex: 1; height: 8px; border-radius: var(--radius-pill); background: var(--seg-idle); box-shadow: var(--shadow-seg-track); overflow: visible; transition: height var(--dur-base) var(--ease-spring); }
+  .round-seg:last-child:not(.is-done):not(.is-active) { background: var(--seg-idle); box-shadow: var(--shadow-seg-track), inset 0 0 0 1px rgba(255, 215, 0, 0.45); }
   .round-seg-fill { position: absolute; inset: 0; border-radius: inherit; background: var(--gradient-seg-done); transform-origin: left center; transform: scaleX(0); transition: transform var(--dur-slow) var(--ease-spring); }
+  .round-seg-fill::after { content: ""; position: absolute; inset: 0 0 45% 0; border-radius: inherit; background: var(--gradient-seg-gloss); opacity: 0.7; }
   .round-seg.is-done .round-seg-fill { transform: scaleX(1); box-shadow: var(--glow-bar); }
-  .round-seg.is-active { height: 8px; }
-  .round-seg.is-active .round-seg-fill { background: var(--gradient-seg-active); transform: scaleX(1); box-shadow: var(--glow-active-strong); animation: segPulse 1.4s ease-in-out infinite; }
+  .round-seg.is-active { height: 10px; }
+  .round-seg.is-active::after { content: ""; position: absolute; right: -1px; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: var(--color-seg-head); box-shadow: var(--glow-seg-head); animation: segPulse 1.4s ease-in-out infinite; }
+  .round-seg.is-active .round-seg-fill { background: var(--gradient-seg-active); transform: scaleX(1); box-shadow: var(--glow-active-strong); }
 }
 
 @keyframes raysSpin { to { transform: rotate(360deg); } }
@@ -861,7 +870,7 @@
 .tap-hint { animation: tapPulse 2s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
-  .ambient-glow, .splash-logo, .tap-hint, .menu-cta::after, .level-tile.is-next, .level-star-on, .level-continue, .level-medal, .game-vs-pulse, .lock-medal, .lock-medal svg, .lock-orb, .lock-star-slot, .round-seg.is-active .round-seg-fill, .glass-card.is-active, .win-star.is-lit, .win-rays { animation: none !important; }
+  .ambient-glow, .splash-logo, .tap-hint, .menu-cta::after, .level-tile.is-next, .level-star-on, .level-continue, .level-medal, .game-vs-pulse, .lock-medal, .lock-medal svg, .lock-orb, .lock-star-slot, .round-seg.is-active::after, .glass-card.is-active, .win-star.is-lit, .win-rays { animation: none !important; }
   .round-seg-fill, .round-seg, .neon-btn::after { transition: none !important; }
 }
 
