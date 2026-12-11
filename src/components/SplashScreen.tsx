@@ -62,7 +62,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onFinish }) => {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0, scale: 1.1, filter: 'blur(10px)' }}
       transition={{ duration: 0.5 }}
-      className="splash-stage flex flex-col items-center justify-center h-full text-center gap-8 px-6 pt-14 pb-8 cursor-pointer"
+      className="splash-stage flex flex-col items-center justify-center h-full text-center gap-6 px-6 pt-14 pb-8 cursor-pointer"
       onClick={handleTap}
     >
       <div className="splash-orb splash-orb--purple" aria-hidden="true" />
@@ -72,24 +72,25 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onFinish }) => {
         <span key={i} className="splash-spark" aria-hidden="true" style={{ top: p.t, left: p.l, animationDelay: `${p.d}s` }} />
       ))}
 
+      <div className="splash-versus">
       <motion.div
-        aria-hidden="true"
-        className="splash-float splash-float--l"
-        initial={reduce ? false : { opacity: 0, x: -40 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.6, delay: 0.3, ease: 'easeOut' }}
-      >
-        🐘
-      </motion.div>
-      <motion.div
-        aria-hidden="true"
-        className="splash-float splash-float--r"
-        initial={reduce ? false : { opacity: 0, x: 40 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.6, delay: 0.4, ease: 'easeOut' }}
-      >
-        🐜
-      </motion.div>
+          aria-hidden="true"
+          className="splash-float splash-float--l"
+          initial={reduce ? false : { opacity: 0, x: -40 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.6, delay: 0.3, ease: 'easeOut' }}
+        >
+          🐘
+        </motion.div>
+        <motion.div
+          aria-hidden="true"
+          className="splash-float splash-float--r"
+          initial={reduce ? false : { opacity: 0, x: 40 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.6, delay: 0.4, ease: 'easeOut' }}
+        >
+          🐜
+        </motion.div>
 
       <motion.div
         initial={reduce ? false : { scale: 0.6, opacity: 0 }}
@@ -119,7 +120,17 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onFinish }) => {
             🧠
           </motion.span>
         </div>
+        <motion.span
+          aria-hidden="true"
+          className="splash-vs"
+          initial={reduce ? false : { scale: 0, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ type: 'spring', stiffness: 300, damping: 12, delay: 0.7 }}
+        >
+          VS
+        </motion.span>
       </motion.div>
+      </div>
 
       <motion.div {...rise(0.15)}>
         <div className="splash-title-wrap mb-3">
@@ -147,6 +158,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onFinish }) => {
         </div>
       </motion.div>
 
+      <div className="splash-dock">
       <motion.div {...rise(0.3)} className="w-[78%] flex flex-col gap-2" aria-hidden="true">
         <div className="splash-track">
           <div className="splash-fill" style={{ width: `${progress}%`, transition: 'width 0.1s linear' }} />
@@ -158,15 +170,16 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onFinish }) => {
       </motion.div>
 
       <motion.div {...rise(0.45)}>
-        <NeonButton onClick={handleTap} className="min-h-[56px] px-10">
+        <NeonButton onClick={handleTap} className="splash-cta min-h-[60px] px-10">
           <Play fill="currentColor" size={20} />
           Нажми для старта
         </NeonButton>
       </motion.div>
 
-      <div className="splash-chip mt-auto tap-hint">
+      <div className="splash-chip tap-hint">
         <Sparkles size={14} color="#00f2fe" />
         Уровень 1: Кто тяжелее?
+      </div>
       </div>
     </motion.div>
   );
