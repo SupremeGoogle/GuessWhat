@@ -72,6 +72,7 @@ export const StartMenu: React.FC<StartMenuProps> = ({
   const scoreShown = useCountUp(stats.totalScore, !!reduce);
   const maxStars = levels.length * 3;
   const starsLeft = Math.max(0, maxStars - stats.starsEarned);
+  const pathPct = levels.length ? Math.round((unlockedCount / levels.length) * 100) : 0;
   const starPct = maxStars ? Math.round((stats.starsEarned / maxStars) * 100) : 0;
   const rise = (i: number) =>
     reduce
@@ -141,24 +142,11 @@ export const StartMenu: React.FC<StartMenuProps> = ({
           Интеллектуальная игра соревнований и неожиданных фактов
         </motion.p>
 
-        <motion.div {...rise(4)} className="flex flex-col gap-3 w-full max-w-[300px] mt-5">
-          <button onClick={handleStart} className="menu-cta">
-            <Play fill="currentColor" size={22} />
-            <span className="menu-cta-label">
-              <span>{hasProgress ? 'ПРОДОЛЖИТЬ' : 'ИГРАТЬ'}</span>
-              <span className="menu-cta-sub">Уровень {continueLevelId}</span>
-            </span>
-          </button>
-
-          <button onClick={handleLevels} className="menu-secondary">
-            <Grid size={18} color="var(--accent-cyan)" />
-            <span>Выбор уровней ({levels.length})</span>
-          </button>
-        </motion.div>
       </div>
 
-      {/* Bottom progress card */}
-      <motion.div {...rise(5)} className="menu-progress">
+      {/* Bottom dock: прогресс + действия в зоне большого пальца */}
+      <motion.div {...rise(4)} className="menu-dock">
+      <div className="menu-progress">
         <div className="menu-prog-head">
           <span className="menu-prog-title">Твой путь</span>
           <span className="menu-prog-count">
@@ -166,19 +154,14 @@ export const StartMenu: React.FC<StartMenuProps> = ({
           </span>
         </div>
         <div
-          className="menu-dots"
+          className="menu-path"
           role="progressbar"
           aria-valuemin={0}
           aria-valuemax={levels.length}
           aria-valuenow={unlockedCount}
           aria-label="Открытые уровни"
         >
-          {levels.map((lvl, i) => (
-            <span
-              key={lvl.id ?? i}
-              className={`menu-dot${lvl.isUnlocked ? ' is-open' : ''}${lvl.id === continueLevelId ? ' is-next' : ''}`}
-            />
-          ))}
+          <div className="menu-path-fill" style={{ width: `${pathPct}%` }} />
         </div>
         <div className="menu-stars-row">
           <Star size={16} fill="var(--accent-gold)" color="var(--accent-gold)" aria-hidden="true" />
@@ -195,6 +178,21 @@ export const StartMenu: React.FC<StartMenuProps> = ({
           <span className="menu-stars-note">
             {starsLeft === 0 ? 'Все ⭐!' : `ещё ${starsLeft} ⭐`}
           </span>
+        </div>
+      </div>
+        <div className="menu-actions">
+          <button onClick={handleStart} className="menu-cta">
+            <Play fill="currentColor" size={22} />
+            <span className="menu-cta-label">
+              <span>{hasProgress ? 'ПРОДОЛЖИТЬ' : 'ИГРАТЬ'}</span>
+              <span className="menu-cta-sub">Уровень {continueLevelId}</span>
+            </span>
+          </button>
+
+          <button onClick={handleLevels} className="menu-secondary">
+            <Grid size={18} color="var(--accent-cyan)" />
+            <span>Выбор уровней ({levels.length})</span>
+          </button>
         </div>
       </motion.div>
     </motion.div>
