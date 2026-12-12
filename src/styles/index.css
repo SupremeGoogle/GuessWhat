@@ -501,10 +501,26 @@
   .menu-dot.is-next { background: var(--gradient-cta); box-shadow: var(--shadow-chip-gold); animation: menuHalo 1.8s ease-in-out infinite; }
   @keyframes menuHalo { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
   @media (prefers-reduced-motion: reduce) {
-    .menu-halo, .menu-dot.is-next, .menu-cta::after, .menu-orbit, .menu-spark { animation: none; }
+    .menu-halo, .menu-dot.is-next, .menu-cta::after, .menu-orbit, .menu-spark, .menu-path-fill::after { animation: none; }
+  }
+  .menu-dock { display: flex; flex-direction: column; gap: 14px; width: 100%; max-width: 340px; margin: 0 auto; }
+  .menu-actions { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+  .menu-path {
+    position: relative; height: 12px; margin-top: 12px; border-radius: var(--radius-pill);
+    background: var(--gradient-track-idle); box-shadow: var(--shadow-track-inset);
+  }
+  .menu-path-fill {
+    position: relative; height: 100%; min-width: 12px; border-radius: inherit;
+    background: var(--gradient-bar); box-shadow: var(--glow-bar);
+    transition: width 0.8s var(--ease-out);
+  }
+  .menu-path-fill::after {
+    content: ""; position: absolute; right: -3px; top: 50%; width: 18px; height: 18px; margin-top: -9px;
+    border-radius: 50%; background: var(--color-seg-head); box-shadow: var(--glow-seg-head);
+    animation: menuHalo 1.8s ease-in-out infinite;
   }
   .menu-progress {
-    position: relative; padding: 16px; border-radius: var(--radius-lg); margin-top: 16px;
+    position: relative; padding: 16px; border-radius: var(--radius-lg); margin-top: 0;
     background: var(--gradient-menu-card); border: 1px solid var(--glass-border); box-shadow: var(--shadow-menu-card);
     backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   }
