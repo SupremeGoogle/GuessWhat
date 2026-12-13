@@ -96,6 +96,7 @@
     --gradient-note-pill: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 107, 139, 0.12));
     --shadow-slot-earned: 0 0 16px rgba(255, 215, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     --gradient-continue: linear-gradient(120deg, rgba(0, 242, 254, 0.22), rgba(138, 43, 226, 0.28));
+    --gradient-dock-fade: linear-gradient(180deg, rgba(15, 12, 41, 0.55), rgba(15, 12, 41, 0.92));
     --glow-continue: 0 0 22px rgba(0, 242, 254, 0.4);
     --glow-star-on: drop-shadow(0 0 5px rgba(255, 215, 0, 0.9));
     --star-empty: rgba(255, 255, 255, 0.35);
@@ -610,6 +611,13 @@
   .level-hero-num { font-family: var(--font-heading); font-weight: 800; font-size: 2.25rem; line-height: 1; color: var(--text-main); text-shadow: var(--glow-hero-num); font-variant-numeric: tabular-nums; }
   .level-hero-max { font-family: var(--font-heading); font-weight: 700; font-size: 1rem; color: var(--text-soft); }
   .level-hero-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; font-size: 0.8125rem; color: var(--text-soft); text-align: right; }
+  .level-scroll { flex: 1; min-height: 0; overflow-y: auto; margin: 0 -20px; padding: 4px 20px 24px; }
+  .level-dock {
+    position: relative; z-index: 2; flex-shrink: 0; margin: 0 -20px; padding: 14px 20px calc(16px + env(safe-area-inset-bottom, 0px));
+    background: var(--gradient-dock-fade); border-top: 1px solid var(--glass-border);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  }
+  .level-dock .level-continue { margin-top: 0; min-height: 64px; }
   .level-continue {
     display: flex; align-items: center; gap: 12px; width: 100%; min-height: var(--touch-min);
     margin-top: 12px; padding: 10px 14px; border-radius: var(--radius-lg); cursor: pointer; text-align: left;
