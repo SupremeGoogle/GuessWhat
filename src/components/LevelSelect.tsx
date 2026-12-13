@@ -62,7 +62,7 @@ export const LevelSelect: React.FC<LevelSelectProps> = ({
       <div className="splash-orb splash-orb--purple" aria-hidden="true" />
       <div className="splash-orb splash-orb--cyan" aria-hidden="true" />
       <div className="splash-orb splash-orb--pink" aria-hidden="true" />
-      <div className="flex flex-col h-full p-5 overflow-y-auto">
+      <div className="flex flex-col h-full pt-5 px-5">
       <div className="menu-bar mb-4 shrink-0">
         <button className="menu-icon-btn" onClick={onBack} title="Назад" aria-label="Назад в меню">
           <ArrowLeft size={22} />
@@ -94,24 +94,14 @@ export const LevelSelect: React.FC<LevelSelectProps> = ({
             transition={{ duration: 0.7, ease: "easeOut" }}
           />
         </div>
-        {nextLevel && (
-          <button type="button" className="level-continue" onClick={() => handleCardClick(nextLevel)}
-            aria-label={`Продолжить: уровень ${nextLevel.id}, ${nextLevel.title}`}>
-            <span className="level-continue-icon" aria-hidden="true">{nextLevel.icon}</span>
-            <span className="flex-1 min-w-0">
-              <span className="level-continue-label block">Дальше · уровень {nextLevel.id}</span>
-              <span className="level-continue-name block truncate">{nextLevel.title}</span>
-            </span>
-            <Play size={20} fill="currentColor" aria-hidden="true" />
-          </button>
-        )}
       </div>
 
+      <div className="level-scroll">
       <motion.div
         variants={container}
         initial="hidden"
         animate="show"
-        className="grid grid-cols-3 gap-3 pb-6"
+        className="level-grid grid grid-cols-3 gap-3"
       >
         {levels.map((lvl, idx) => {
           const isNext = lvl.id === nextId;
@@ -167,6 +157,20 @@ export const LevelSelect: React.FC<LevelSelectProps> = ({
           );
         })}
       </motion.div>
+      </div>
+      {nextLevel && (
+        <div className="level-dock">
+          <button type="button" className="level-continue" onClick={() => handleCardClick(nextLevel)}
+            aria-label={`Продолжить: уровень ${nextLevel.id}, ${nextLevel.title}`}>
+            <span className="level-continue-icon" aria-hidden="true">{nextLevel.icon}</span>
+            <span className="flex-1 min-w-0">
+              <span className="level-continue-label block">Дальше · уровень {nextLevel.id}</span>
+              <span className="level-continue-name block truncate">{nextLevel.title}</span>
+            </span>
+            <Play size={20} fill="currentColor" aria-hidden="true" />
+          </button>
+        </div>
+      )}
       </div>
     </motion.div>
   );
