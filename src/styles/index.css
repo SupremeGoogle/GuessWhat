@@ -48,6 +48,9 @@
     --focus-ring-soft: 0 0 0 2px #0b071e, 0 0 0 4px var(--accent-cyan);
     --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
     --on-gold: #1a0f00;
+    --fade-scroll: linear-gradient(180deg, transparent 0, #000 20px, #000 calc(100% - 28px), transparent 100%);
+    --shadow-topbar: 0 10px 20px -12px rgba(0, 0, 0, 0.6);
+    --tick-track: rgba(255, 255, 255, 0.55);
     --gradient-vs: linear-gradient(145deg, #fff3a8 0%, var(--accent-gold) 55%, #ff9a1f 100%);
     --shadow-vs: 0 0 20px rgba(255, 215, 0, 0.6), 0 6px 14px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.7);
     --shadow-float-card: 0 14px 30px rgba(0, 0, 0, 0.45), 0 0 22px rgba(79, 172, 254, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.28);
@@ -604,6 +607,23 @@
   .level-group-name { font-family: var(--font-heading); font-weight: 800; font-size: 0.8125rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-soft); }
   .level-group-line { flex: 1; height: 1px; background: linear-gradient(90deg, var(--glass-border), transparent); }
   .level-group-stars { display: inline-flex; align-items: center; gap: 4px; font-size: 0.75rem; font-weight: 700; color: var(--text-soft); font-variant-numeric: tabular-nums; }
+  .level-topbar { padding: 16px 20px 10px; }
+  .level-topchip {
+    min-width: var(--touch-min); height: var(--touch-min); padding: 0 12px; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    border-radius: var(--radius-pill); background: var(--gradient-chip-gold); border: 1px solid rgba(255, 215, 0, 0.4);
+    box-shadow: var(--shadow-chip-gold); font-family: var(--font-heading); font-weight: 800; font-size: 1rem; color: var(--accent-gold); font-variant-numeric: tabular-nums;
+  }
+  .level-scroll {
+    padding: 14px 20px 0; -webkit-mask-image: var(--fade-scroll); mask-image: var(--fade-scroll);
+    overscroll-behavior: contain; scroll-padding-top: 20px;
+  }
+  .level-scroll > div:last-child { padding-bottom: 28px; }
+  .level-track { height: 12px; position: relative; }
+  .level-track::before, .level-track::after {
+    content: ""; position: absolute; top: 2px; bottom: 2px; width: 2px; border-radius: 1px; background: var(--tick-track); opacity: 0.35; z-index: 2; pointer-events: none;
+  }
+  .level-track::before { left: 33.33%; }
+  .level-track::after { left: 66.66%; }
   .level-hero { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
   .level-hero-score { display: flex; align-items: baseline; gap: 6px; }
   .level-hero-star { align-self: center; filter: var(--glow-star-on); }
