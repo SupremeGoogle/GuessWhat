@@ -62,15 +62,18 @@ export const LevelSelect: React.FC<LevelSelectProps> = ({
       <div className="splash-orb splash-orb--purple" aria-hidden="true" />
       <div className="splash-orb splash-orb--cyan" aria-hidden="true" />
       <div className="splash-orb splash-orb--pink" aria-hidden="true" />
-      <div className="flex flex-col h-full p-5 overflow-y-auto">
-      <div className="menu-bar mb-4 shrink-0">
+      <div className="flex flex-col h-full">
+      <div className="menu-bar level-topbar shrink-0">
         <button className="menu-icon-btn" onClick={onBack} title="Назад" aria-label="Назад в меню">
           <ArrowLeft size={22} />
         </button>
         <h2 className="level-heading">Выбор уровня</h2>
-        <span className="menu-icon-btn" style={{ visibility: 'hidden' }} aria-hidden="true" />
+        <span className="level-topchip" aria-label={`Звёзд ${totalStars} из ${maxStars}`}>
+          <Star size={16} fill="var(--accent-gold)" color="var(--accent-gold)" aria-hidden="true" />
+          {totalStars}
+        </span>
       </div>
-
+      <div className="level-scroll flex-1 min-h-0 overflow-y-auto">
       <div className="menu-progress shrink-0 mb-5" style={{ marginTop: 0 }}>
         <div className="level-hero">
           <div className="level-hero-score" aria-label={`Звёзд собрано ${totalStars} из ${maxStars}`}>
@@ -86,7 +89,7 @@ export const LevelSelect: React.FC<LevelSelectProps> = ({
             <span>{starsLeft > 0 ? `Ещё ${starsLeft} ⭐ до идеала` : 'Все звёзды собраны!'}</span>
           </div>
         </div>
-        <div className="splash-track" role="progressbar" aria-valuemin={0} aria-valuemax={maxStars} aria-valuenow={totalStars} aria-label="Собрано звёзд">
+        <div className="splash-track level-track" role="progressbar" aria-valuemin={0} aria-valuemax={maxStars} aria-valuenow={totalStars} aria-label="Собрано звёзд">
           <motion.div
             className="splash-fill"
             initial={{ width: 0 }}
@@ -167,6 +170,7 @@ export const LevelSelect: React.FC<LevelSelectProps> = ({
           );
         })}
       </motion.div>
+      </div>
       </div>
     </motion.div>
   );
