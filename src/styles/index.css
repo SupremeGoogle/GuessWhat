@@ -31,6 +31,10 @@
     --shadow-glass: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
     --text-soft: rgba(255, 255, 255, 0.78);
     --touch-min: 48px;
+    --gradient-vs-ok: linear-gradient(135deg, #00e676, #00b8a9);
+    --gradient-vs-bad: linear-gradient(135deg, #ff0844, #ff6b8b);
+    --color-streak-pip-off: rgba(255, 255, 255, 0.2);
+    --glow-streak-hot: 0 0 24px rgba(255, 8, 68, 0.75), 0 0 8px rgba(255, 177, 153, 0.6);
     --gradient-card-scrim: linear-gradient(180deg, transparent 0%, rgba(11, 7, 30, 0.55) 45%, rgba(11, 7, 30, 0.92) 100%);
     --gradient-card-emoji: radial-gradient(circle at 50% 40%, rgba(138, 43, 226, 0.45), rgba(0, 242, 254, 0.18) 70%);
     --shadow-media-inset: inset 0 0 0 1px rgba(255, 255, 255, 0.14), inset 0 -24px 40px rgba(0, 0, 0, 0.25);
@@ -926,7 +930,7 @@
 .tap-hint { animation: tapPulse 2s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
-  .ambient-glow, .splash-logo, .tap-hint, .menu-cta::after, .level-tile.is-next, .level-star-on, .level-continue, .level-medal, .game-vs-pulse, .lock-medal, .lock-medal svg, .lock-orb, .lock-star-slot, .round-seg.is-active::after, .glass-card.is-active, .win-star.is-lit, .win-rays { animation: none !important; }
+  .ambient-glow, .splash-logo, .tap-hint, .menu-cta::after, .level-tile.is-next, .level-star-on, .level-continue, .level-medal, .game-vs-pulse, .lock-medal, .lock-medal svg, .lock-orb, .lock-star-slot, .round-seg.is-active::after, .game-hud-streak.is-hot, .glass-card.is-active, .win-star.is-lit, .win-rays { animation: none !important; }
   .round-seg-fill, .round-seg, .neon-btn::after { transition: none !important; }
 }
 
@@ -1031,4 +1035,20 @@
   @keyframes hintDot { 0%, 100% { opacity: 0.45; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.15); } }
   .float-score { top: 50%; z-index: 60; padding: 4px 18px; border-radius: var(--radius-pill); background: rgba(11, 7, 30, 0.75); border: 1px solid var(--glass-border); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
   @media (prefers-reduced-motion: reduce) { .game-card-hint-dot { animation: none; } .game-card-img { transition: none; } }
+}
+
+@layer components {
+  /* GameLevel: серия с индикатором до следующего множителя; VS-бейдж показывает результат */
+  .game-hud-streak { flex-direction: column; gap: 4px; padding: 6px 12px; min-height: 52px; }
+  .game-streak-main { display: inline-flex; align-items: center; gap: 4px; }
+  .game-streak-pips { display: flex; gap: 4px; }
+  .game-streak-pip { width: 12px; height: 5px; border-radius: var(--radius-pill); background: var(--color-streak-pip-off); transition: background var(--dur-base), box-shadow var(--dur-base); }
+  .game-streak-pip.is-on { background: linear-gradient(90deg, var(--accent-pink), var(--accent-amber)); box-shadow: 0 0 8px rgba(255, 8, 68, 0.7); }
+  .game-hud-streak.is-hot { box-shadow: var(--glow-streak-hot); animation: streakHot 1.2s ease-in-out infinite; }
+  @keyframes streakHot { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+  .game-vs { transition: background var(--dur-base); }
+  .game-vs.is-ok { background: var(--gradient-vs-ok); box-shadow: var(--glow-correct); }
+  .game-vs.is-bad { background: var(--gradient-vs-bad); box-shadow: var(--glow-wrong); }
+  .game-vs-result { display: grid; place-items: center; }
+  @media (prefers-reduced-motion: reduce) { .game-hud-streak.is-hot { animation: none; } }
 }
