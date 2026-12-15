@@ -328,10 +328,17 @@ export const GameLevel: React.FC<GameLevelProps> = ({
               </div>
             </div>
 
-            <div className={`game-hud-streak${streak > 0 ? ' is-on' : ''}`} aria-live="polite">
-              <Flame size={20} className="game-flame" aria-hidden="true" />
-              <strong>{streak}</strong>
-              {mult > 1 && <span className="game-streak-mult" title="Бонус очков за серию верных ответов подряд">×{mult}</span>}
+            <div className={`game-hud-streak${streak > 0 ? ' is-on' : ''}${streak >= STREAK_BONUS_STEP ? ' is-hot' : ''}`} aria-live="polite">
+              <div className="game-streak-main">
+                <Flame size={20} className="game-flame" aria-hidden="true" />
+                <strong>{streak}</strong>
+                {mult > 1 && <span className="game-streak-mult" title="Бонус очков за серию верных ответов подряд">×{mult}</span>}
+              </div>
+              <div className="game-streak-pips" aria-hidden="true">
+                {Array.from({ length: STREAK_BONUS_STEP }, (_, i) => (
+                  <span key={i} className={`game-streak-pip${i < streak % STREAK_BONUS_STEP ? ' is-on' : ''}`} />
+                ))}
+              </div>
               <span className="sr-only">Серия верных ответов: {streak}</span>
             </div>
           </div>
@@ -369,12 +376,22 @@ export const GameLevel: React.FC<GameLevelProps> = ({
         )}
 
         <motion.div
-          animate={reduceMotion ? undefined : { scale: [1, 1.1, 1] }}
+          animate={reduceMotion || isRevealed ? undefined : { scale: [1, 1.1, 1] }}
           transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-          className="game-vs"
+          className={`game-vs${isRevealed ? (selectedId === currentPair.correctItemId ? ' is-ok' : ' is-bad') : ''}`}
           aria-hidden="true"
         >
-          VS
+          {isRevealed ? (
+            <motion.span
+              key={round}
+              className="game-vs-result"
+              initial={reduceMotion ? false : { scale: 0, rotate: -45 }}
+              animate={{ scale: 1, rotate: 0 }}
+              transition={{ type: 'spring', stiffness: 460, damping: 16 }}
+            >
+              {selectedId === currentPair.correctItemId ? <Check size={26} strokeWidth={3.5} /> : <X size={26} strokeWidth={3.5} />}
+            </motion.span>
+          ) : 'VS'}
         </motion.div>
 
         {renderItemCard(
