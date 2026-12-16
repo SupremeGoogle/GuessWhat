@@ -436,7 +436,7 @@ export const GameLevel: React.FC<GameLevelProps> = ({
                     <motion.div
                       key={n}
                       initial={{ scale: 0, rotate: -40, opacity: 0 }}
-                      animate={{ scale: n === 2 ? 1.25 : 1, rotate: 0, opacity: 1 }}
+                      animate={{ scale: n === 2 ? 1.25 : 1, rotate: n === 1 ? -12 : n === 3 ? 12 : 0, opacity: 1 }}
                       transition={{ delay: 0.15 + n * 0.25, type: "spring", stiffness: 300, damping: 14 }}
                     >
                       <Star size={56} className={`win-star${lit ? ' is-lit' : ''}`} style={{ animationDelay: `${0.5 + n * 0.25}s` }} />
@@ -446,7 +446,6 @@ export const GameLevel: React.FC<GameLevelProps> = ({
               </div>
               </div>
 
-              <div className="win-rank">{['Попробуй ещё', 'Неплохо', 'Отлично', 'Безупречно'][getStarsForScore(score)] ?? 'Отлично'}</div>
 
               <div className="win-score">
                 <div className="game-kicker">Финишный счёт</div>
@@ -467,41 +466,41 @@ export const GameLevel: React.FC<GameLevelProps> = ({
                     ? '⭐ Максимум — безупречно!'
                     : `Ещё ${(getStarsForScore(score) === 1 ? STAR_SCORE_THRESHOLDS.second : STAR_SCORE_THRESHOLDS.third) - score} до следующей ⭐`}
                 </div>
-              </div>
-
-              <div className="win-stats">
-                <div className="win-stat">
-                  <Check size={16} className="icon-on" aria-hidden="true" />
-                  <strong>{correctCount}/{TOTAL_ROUNDS}</strong>
-                  <span>верных</span>
+                <div className="win-stats win-stats-inline">
+                  <div className="win-stat">
+                    <Check size={16} className="icon-on" aria-hidden="true" />
+                    <strong>{correctCount}/{TOTAL_ROUNDS}</strong>
+                    <span>верных</span>
+                  </div>
+                  <div className="win-stat">
+                    <Flame size={16} className="game-flame" aria-hidden="true" />
+                    <strong>{bestStreak}</strong>
+                    <span>серия</span>
+                  </div>
                 </div>
-                <div className="win-stat">
-                  <Flame size={16} className="game-flame" aria-hidden="true" />
-                  <strong>{bestStreak}</strong>
-                  <span>лучшая серия</span>
+              </div>
+
+              <div className="win-actions">
+                <NeonButton className="win-cta w-full whitespace-nowrap px-3 text-lg" onClick={handleRestart}>
+                  <RotateCcw size={20} />
+                  Ещё раз
+                </NeonButton>
+                <div className="win-actions-row">
+                  <NeonButton variant="secondary" className="flex-1 whitespace-nowrap px-3 text-sm min-h-[48px]" onClick={onBack}>
+                    <CheckCircle2 size={18} />
+                    Меню
+                  </NeonButton>
+                  <NeonButton
+                    variant="secondary"
+                    className="win-share flex-1 whitespace-nowrap px-3 text-sm min-h-[48px]"
+                    onClick={handleShare}
+                    aria-label="Поделиться результатом уровня"
+                  >
+                    <Share2 size={16} />
+                    {shareFeedback ?? 'Поделиться'}
+                  </NeonButton>
                 </div>
               </div>
-
-              <div className="flex flex-row gap-3 w-full">
-                <NeonButton className="flex-1 whitespace-nowrap px-3 py-3.5 text-base min-h-[52px]" onClick={handleRestart}>
-                  <RotateCcw size={18} />
-                  Еще раз
-                </NeonButton>
-                <NeonButton variant="secondary" className="flex-1 whitespace-nowrap px-3 py-3.5 text-base min-h-[52px]" onClick={onBack}>
-                  <CheckCircle2 size={18} />
-                  Меню
-                </NeonButton>
-              </div>
-
-              <NeonButton
-                variant="secondary"
-                className="win-share w-full py-3 text-sm min-h-[48px]"
-                onClick={handleShare}
-                aria-label="Поделиться результатом уровня"
-              >
-                <Share2 size={16} />
-                {shareFeedback ?? 'Поделиться результатом'}
-              </NeonButton>
             </motion.div>
           </motion.div>
         )}
