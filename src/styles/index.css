@@ -103,6 +103,10 @@
     --gradient-slot-empty: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.1), rgba(0, 0, 0, 0.25));
     --shadow-slot-empty: inset 0 2px 6px rgba(0, 0, 0, 0.45);
     --gradient-note-pill: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 107, 139, 0.12));
+    --gradient-lock-ring: conic-gradient(from 0deg, rgba(255, 107, 139, 0.9), rgba(138, 43, 226, 0.15) 30%, rgba(255, 215, 0, 0.8) 55%, rgba(138, 43, 226, 0.15) 80%, rgba(255, 107, 139, 0.9));
+    --gradient-lock-goal: linear-gradient(135deg, rgba(0, 242, 254, 0.18), rgba(138, 43, 226, 0.22));
+    --border-lock-goal: rgba(0, 242, 254, 0.45);
+    --shadow-lock-goal: 0 0 18px rgba(0, 242, 254, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2);
     --shadow-slot-earned: 0 0 16px rgba(255, 215, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     --gradient-continue: linear-gradient(120deg, rgba(0, 242, 254, 0.22), rgba(138, 43, 226, 0.28));
     --glow-continue: 0 0 22px rgba(0, 242, 254, 0.4);
@@ -830,10 +834,10 @@
   .lock-stars-note.is-done { color: var(--accent-green); border-color: rgba(0, 230, 118, 0.4); }
   .lock-star-slot.is-earned { background: var(--gradient-stars); border-color: rgba(255, 255, 255, 0.6); box-shadow: var(--shadow-slot-earned); }
   .lock-star.is-earned { color: #5a3a00; fill: #5a3a00; filter: none; }
-  .lock-progress { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
-  .lock-progress-track { flex: 1; height: 8px; border-radius: var(--radius-pill); background: var(--ring-track); overflow: hidden; }
-  .lock-progress-fill { height: 100%; border-radius: inherit; background: var(--gradient-lock-progress); box-shadow: var(--glow-lock-progress); transition: width var(--dur-slow) var(--ease-out); }
-  .lock-progress-label { font-size: 0.75rem; font-weight: 700; color: var(--accent-gold); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .lock-medal::before { content: ""; position: absolute; inset: -9px; border-radius: 50%; padding: 2px; background: var(--gradient-lock-ring); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); opacity: 0.8; animation: raysSpin 9s linear infinite; pointer-events: none; }
+  .lock-stars { flex-wrap: wrap; row-gap: 10px; }
+  .lock-goal { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: var(--radius-pill); background: var(--gradient-lock-goal); border: 1px solid var(--border-lock-goal); box-shadow: var(--shadow-lock-goal); font-size: 0.8125rem; font-weight: 800; color: var(--accent-cyan); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .lock-goal.is-ready { color: var(--accent-green); border-color: rgba(0, 230, 118, 0.5); }
   .lock-cta { width: 100%; min-height: 56px; margin-top: 4px; }
 }
 
@@ -939,7 +943,7 @@
 .tap-hint { animation: tapPulse 2s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
-  .ambient-glow, .splash-logo, .tap-hint, .menu-cta::after, .level-tile.is-next, .level-star-on, .level-continue, .level-medal, .game-vs-pulse, .lock-medal, .lock-medal svg, .lock-orb, .lock-star-slot, .round-seg.is-active::after, .game-hud-streak.is-hot, .glass-card.is-active, .win-star.is-lit, .win-rays { animation: none !important; }
+  .ambient-glow, .splash-logo, .tap-hint, .menu-cta::after, .level-tile.is-next, .level-star-on, .level-continue, .level-medal, .game-vs-pulse, .lock-medal, .lock-medal::before, .lock-medal svg, .lock-orb, .lock-star-slot, .round-seg.is-active::after, .game-hud-streak.is-hot, .glass-card.is-active, .win-star.is-lit, .win-rays { animation: none !important; }
   .round-seg-fill, .round-seg, .neon-btn::after { transition: none !important; }
 }
 
