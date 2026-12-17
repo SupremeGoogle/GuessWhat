@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Lock, Sparkles, Star, X } from 'lucide-react';
+import { Lock, LockOpen, Sparkles, Star, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { LevelInfo } from '../types';
 import { NeonButton } from './ui/NeonButton';
@@ -98,6 +98,9 @@ export const LevelLockedModal: React.FC<LevelLockedModalProps> = ({
                     <Star size={24} className={i < have ? 'lock-star is-earned' : 'lock-star is-empty'} />
                   </span>
                 ))}
+                <span className={`lock-goal${left === 0 ? ' is-ready' : ''}`} aria-hidden="true">
+                  <LockOpen size={14} /> Уровень {level.id}
+                </span>
                 <span className={`lock-stars-note${left === 0 ? ' is-done' : ''}`}>
                   {left > 0 ? `${Math.min(have, requiredStars)} из ${requiredStars} · ещё ${left} ⭐` : 'Условие выполнено ✓'}
                 </span>
