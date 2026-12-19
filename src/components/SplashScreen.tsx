@@ -80,7 +80,8 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onFinish }) => {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6, delay: 0.3, ease: 'easeOut' }}
         >
-          🐘
+          <span className="splash-float-emoji">🐘</span>
+          <span className="splash-float-label">Слон</span>
         </motion.div>
         <motion.div
           aria-hidden="true"
@@ -89,7 +90,8 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onFinish }) => {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6, delay: 0.4, ease: 'easeOut' }}
         >
-          🐜
+          <span className="splash-float-emoji">🐜</span>
+          <span className="splash-float-label">Муравей</span>
         </motion.div>
 
       <motion.div
