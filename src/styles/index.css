@@ -57,6 +57,9 @@
     --tick-track: rgba(255, 255, 255, 0.55);
     --gradient-vs: linear-gradient(145deg, #fff3a8 0%, var(--accent-gold) 55%, #ff9a1f 100%);
     --shadow-vs: 0 0 20px rgba(255, 215, 0, 0.6), 0 6px 14px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    --gradient-float-win: linear-gradient(160deg, rgba(67, 233, 123, 0.28), rgba(79, 172, 254, 0.12));
+    --border-float-win: rgba(67, 233, 123, 0.65);
+    --shadow-float-win: 0 14px 30px rgba(0, 0, 0, 0.45), 0 0 26px rgba(67, 233, 123, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     --shadow-float-card: 0 14px 30px rgba(0, 0, 0, 0.45), 0 0 22px rgba(79, 172, 254, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.28);
     --orb-purple: radial-gradient(circle at 30% 30%, rgba(138, 43, 226, 0.55), transparent 70%);
     --orb-cyan: radial-gradient(circle at 70% 30%, rgba(0, 242, 254, 0.4), transparent 70%);
@@ -363,11 +366,14 @@
   /* Splash: tilted glass cards flanking the logo hint at the "compare" mechanic */
   .splash-float {
     position: absolute;
-    width: 72px;
-    height: 92px;
-    display: grid;
-    place-items: center;
-    font-size: 2rem;
+    width: 84px;
+    height: 108px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 2.25rem;
     border-radius: var(--radius-lg);
     background: var(--glass-bg);
     border: 1px solid var(--glass-border);
@@ -378,6 +384,11 @@
     z-index: -1;
     animation: cardBob 6s ease-in-out infinite;
   }
+  .splash-float-emoji { line-height: 1; }
+  .splash-float-cap { font-family: var(--font-heading); font-weight: 800; font-size: 0.8125rem; line-height: 1; color: var(--text-soft); padding: 4px 10px; border-radius: var(--radius-pill); background: rgba(0, 0, 0, 0.35); }
+  .splash-float.is-win { background: var(--gradient-float-win), var(--glass-bg); border-color: var(--border-float-win); box-shadow: var(--shadow-float-win); }
+  .splash-float.is-win .splash-float-cap { color: var(--accent-green); }
+  .splash-float--r { opacity: 0.9; }
   .splash-float--l { top: 50%; left: 0; margin-top: -58px; --tilt: -14deg; }
   .splash-float--r { top: 50%; right: 0; margin-top: -40px; --tilt: 12deg; animation-delay: -3s; }
   /* Versus stage: logo medallion between the two compared cards */
