@@ -142,6 +142,11 @@ export const StartMenu: React.FC<StartMenuProps> = ({
           Интеллектуальная игра соревнований и неожиданных фактов
         </motion.p>
 
+        <motion.ul {...rise(3.5)} className="menu-pills" aria-label="Как играть">
+          <li className="menu-pill"><span aria-hidden="true">🆚</span>Сравни</li>
+          <li className="menu-pill"><span aria-hidden="true">🔥</span>Серия</li>
+          <li className="menu-pill"><span aria-hidden="true">⭐</span>3 звезды</li>
+        </motion.ul>
       </div>
 
       {/* Bottom dock: прогресс + действия в зоне большого пальца */}

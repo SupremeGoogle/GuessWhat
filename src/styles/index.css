@@ -69,6 +69,9 @@
     --orbit-line: rgba(0, 242, 254, 0.35);
     --orbit-line-soft: rgba(138, 43, 226, 0.4);
     --glow-menu-count: 0 0 14px rgba(0, 242, 254, 0.55);
+    --gradient-pill: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
+    --border-pill: 1px solid rgba(255, 255, 255, 0.16);
+    --shadow-pill: 0 4px 14px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.18);
     --glow-menu-spark: 0 0 10px currentColor, 0 0 14px rgba(0, 242, 254, 0.8);
     --halo-menu: radial-gradient(circle, rgba(138, 43, 226, 0.5) 0%, rgba(0, 242, 254, 0.18) 45%, transparent 70%);
     --gradient-chip-gold: linear-gradient(135deg, rgba(255, 215, 0, 0.22), rgba(255, 177, 153, 0.1));
@@ -468,6 +471,8 @@
     content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
     background: var(--gradient-logo-gloss);
   }
+  .menu-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 6px; }
+  .menu-pill { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px; border-radius: var(--radius-pill); background: var(--gradient-pill); border: var(--border-pill); box-shadow: var(--shadow-pill); backdrop-filter: blur(8px); font-family: var(--font-heading); font-weight: 700; font-size: 0.8125rem; color: var(--text-main, #fff); }
   .menu-tagline { color: var(--text-soft); font-size: 1rem; line-height: 1.45; max-width: 290px; }
   .menu-cta, .menu-secondary {
     position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center;
