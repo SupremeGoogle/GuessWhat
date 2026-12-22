@@ -126,8 +126,8 @@ export const LevelSelect: React.FC<LevelSelectProps> = ({
             {isGroupStart && (
               <motion.div variants={item} className="level-group col-span-3" role="presentation">
                 <span className="level-group-name">Уровни {group[0].id}–{group[group.length - 1].id}</span>
-                <span className="level-group-line" aria-hidden="true" />
-                <span className="level-group-stars"><Star size={12} fill="var(--accent-gold)" color="var(--accent-gold)" aria-hidden="true" />{groupStars}/{group.length * 3}</span>
+                <span className={`level-group-line ${groupStars >= group.length * 3 ? 'is-full' : ''}`} aria-hidden="true" style={{ '--fill': `${Math.round((groupStars / (group.length * 3)) * 100)}%` } as React.CSSProperties} />
+                <span className={`level-group-stars ${groupStars >= group.length * 3 ? 'is-full' : ''}`}><Star size={12} fill="var(--accent-gold)" color="var(--accent-gold)" aria-hidden="true" />{groupStars}/{group.length * 3}</span>
               </motion.div>
             )}
             <motion.div variants={item} className="level-cell">

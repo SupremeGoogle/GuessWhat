@@ -20,6 +20,10 @@
     --glass-bg: rgba(255, 255, 255, 0.08);
     --glass-border: rgba(255, 255, 255, 0.18);
     --glow-cyan: 0 0 24px rgba(0, 242, 254, 0.55);
+    --gradient-group-track: rgba(255, 255, 255, 0.1);
+    --gradient-group-fill: linear-gradient(90deg, #4facfe, #00f2fe);
+    --gradient-group-fill-full: linear-gradient(90deg, #ffb347, #ffd700);
+    --glow-group-fill: 0 0 8px rgba(0, 242, 254, 0.5);
     --glow-purple: 0 0 36px rgba(138, 43, 226, 0.6);
     --gradient-title: linear-gradient(120deg, #00f2fe 0%, #4facfe 45%, #00e676 100%);
     --gradient-progress: linear-gradient(90deg, #8a2be2, #00f2fe 60%, #00e676);
@@ -642,7 +646,16 @@
   .level-group { display: flex; align-items: center; gap: 10px; margin: 6px 2px 0; }
   .level-group:first-child { margin-top: 0; }
   .level-group-name { font-family: var(--font-heading); font-weight: 800; font-size: 0.8125rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-soft); }
-  .level-group-line { flex: 1; height: 1px; background: linear-gradient(90deg, var(--glass-border), transparent); }
+  .level-group-line {
+    flex: 1; height: 4px; border-radius: var(--radius-pill); background: var(--gradient-group-track);
+    position: relative; overflow: hidden;
+  }
+  .level-group-line::before {
+    content: ""; position: absolute; inset: 0 auto 0 0; width: var(--fill, 0%); border-radius: inherit;
+    background: var(--gradient-group-fill); box-shadow: var(--glow-group-fill); transition: width 0.7s ease-out;
+  }
+  .level-group-line.is-full::before { background: var(--gradient-group-fill-full); }
+  .level-group-stars.is-full { color: var(--accent-gold); }
   .level-group-stars { display: inline-flex; align-items: center; gap: 4px; font-size: 0.75rem; font-weight: 700; color: var(--text-soft); font-variant-numeric: tabular-nums; }
   .level-topbar { padding: 16px 20px 10px; }
   .level-topchip {
