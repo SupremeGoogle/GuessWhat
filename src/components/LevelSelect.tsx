@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { ArrowLeft, Lock, Star, Sparkles, Play } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { LevelInfo } from '../types';
@@ -50,6 +50,15 @@ export const LevelSelect: React.FC<LevelSelectProps> = ({
   // «Следующий» уровень — первый открытый без звёзд: подсвечиваем, куда играть дальше.
   const nextLevel = levels.find(l => l.isUnlocked && l.stars === 0);
   const nextId = nextLevel?.id;
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  // Длинный список: сразу показываем «следующий» уровень, а не верх списка.
+  useEffect(() => {
+    const el = scrollRef.current?.querySelector<HTMLElement>('.level-tile.is-next');
+    if (!el) return;
+    const t = window.setTimeout(() => el.scrollIntoView({ block: 'center', behavior: 'auto' }), 450);
+    return () => window.clearTimeout(t);
+  }, [nextId]);
 
   return (
     <motion.div
@@ -73,7 +82,7 @@ export const LevelSelect: React.FC<LevelSelectProps> = ({
           {totalStars}
         </span>
       </div>
-      <div className="level-scroll flex-1 min-h-0 overflow-y-auto">
+      <div ref={scrollRef} className="level-scroll flex-1 min-h-0 overflow-y-auto">
       <div className="menu-progress shrink-0 mb-5" style={{ marginTop: 0 }}>
         <div className="level-hero">
           <div className="level-hero-score" aria-label={`Звёзд собрано ${totalStars} из ${maxStars}`}>
