@@ -35,6 +35,8 @@
     --shadow-glass: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
     --text-soft: rgba(255, 255, 255, 0.78);
     --touch-min: 48px;
+    --gradient-card-sweep: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+    --dur-card-react: 0.55s;
     --gradient-vs-ok: linear-gradient(135deg, #00e676, #00b8a9);
     --gradient-vs-bad: linear-gradient(135deg, #ff0844, #ff6b8b);
     --color-streak-pip-off: rgba(255, 255, 255, 0.2);
@@ -1104,4 +1106,18 @@
   .game-vs.is-bad { background: var(--gradient-vs-bad); box-shadow: var(--glow-wrong); }
   .game-vs-result { display: grid; place-items: center; }
   @media (prefers-reduced-motion: reduce) { .game-hud-streak.is-hot { animation: none; } }
+}
+
+@layer components {
+  /* GameLevel: реакция карточки на ответ — блик у верной, покачивание у неверной */
+  .game-card-media { overflow: hidden; }
+  .game-card.is-correct .game-card-media::before {
+    content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    background: var(--gradient-card-sweep); transform: translateX(-120%);
+    animation: cardSweep var(--dur-card-react) var(--ease-out) 0.1s forwards;
+  }
+  .game-card.is-wrong { animation: cardShake var(--dur-card-react) ease-in-out; }
+  @keyframes cardSweep { to { transform: translateX(120%); } }
+  @keyframes cardShake { 0%, 100% { translate: 0 0; } 20% { translate: -6px 0; } 40% { translate: 5px 0; } 60% { translate: -3px 0; } 80% { translate: 2px 0; } }
+  @media (prefers-reduced-motion: reduce) { .game-card.is-correct .game-card-media::before { display: none; } .game-card.is-wrong { animation: none; } }
 }
